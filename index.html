@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Select your docket | Shwari Movers & Cleaners</title>
 <style>
+  /* Height of the Google ribbon to push off screen. Adjust if needed. */
+  :root { --ribbon: 44px; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; background: #fff; color: #000;
          font-family: 'Segoe UI', Roboto, Arial, sans-serif;
@@ -16,7 +18,7 @@
   svg { width: 100%; max-width: 200px; height: auto; fill: currentColor; }
   a:hover, a:focus-visible, a:active { opacity: .6; }
   a:focus-visible span { text-decoration: underline 4px; }
-  button { font: inherit; font-weight: 700; padding: 14px 24px; border: 3px solid #000; border-radius: 12px; background: #fff; color: #000; }
+  button { font: inherit; font-weight: 700; padding: 14px 24px; border: 3px solid #000; border-radius: 12px; background: #fff; color: #000; cursor: pointer; }
   [hidden] { display: none !important; }
   p { min-height: 1.5em; font-weight: 600; text-align: center; }
   a { animation: rise .6s ease-out backwards; }
@@ -31,6 +33,12 @@
   @media (prefers-reduced-motion: reduce) { a, svg { animation: none; transition: none; } }
   .brand { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 32px; font-weight: 800; font-size: 1.1rem; text-align: center; }
   h1 + .info { max-width: 520px; margin: -32px 0 40px; line-height: 1.6; text-align: center; font-weight: 500; }
+
+  /* Full screen viewer */
+  #viewer { position: fixed; inset: 0; overflow: hidden; background: #fff; z-index: 10; }
+  #frame { position: absolute; left: 0; top: calc(-1 * var(--ribbon)); width: 100%;
+           height: calc(100% + var(--ribbon)); border: 0; }
+  #change { position: fixed; right: 12px; bottom: 12px; z-index: 11; padding: 8px 14px; font-size: .85rem; opacity: .85; }
 </style>
 </head>
 <body>
@@ -41,6 +49,10 @@
   <p class="info">Welcome to the Shwari Movers &amp; Cleaners team portal. Tap your name to open your page. This device will remember you and open it next time. On a shared phone, tap “Not me, change docket”.</p>
   <main id="people"></main>
   <p id="msg" role="status"></p>
+
+  <div id="viewer" hidden>
+    <iframe id="frame" title="Your docket" allow="camera; microphone; geolocation; clipboard-write; fullscreen"></iframe>
+  </div>
   <button id="change" type="button" hidden>Not me, change docket</button>
 
 <script>
@@ -53,22 +65,45 @@
   ];
   const icon = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="28" r="22"/><path d="M8 96c0-25 18-40 42-40s42 15 42 40z"/></svg>';
 
+  const grid = document.getElementById('people');
+  const msg = document.getElementById('msg');
+  const change = document.getElementById('change');
+  const viewer = document.getElementById('viewer');
+  const frame = document.getElementById('frame');
+  let timer = null;
+
+  function openDocket(person) {
+    clearTimeout(timer);
+    try { localStorage.setItem('docket', person.name); } catch (e) {}
+    frame.src = person.url;
+    viewer.hidden = false;
+    change.hidden = false;
+    msg.textContent = '';
+  }
+
   people.forEach(function (person) {
     const link = document.createElement('a');
     link.href = person.url || '#';
     link.innerHTML = icon + '<span>' + person.name + '</span>';
-    if (!person.url) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.getElementById('msg').textContent = 'No link added yet for ' + person.name + '.';
-      });
-    }
-    if (person.url) {
-      link.addEventListener('click', function () {
-        try { localStorage.setItem('docket', person.name); } catch (e) {}
-      });
-    }
-    document.getElementById('people').appendChild(link);
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (person.url) {
+        openDocket(person);
+      } else {
+        msg.textContent = 'No link added yet for ' + person.name + '.';
+      }
+    });
+    grid.appendChild(link);
+  });
+
+  change.addEventListener('click', function () {
+    clearTimeout(timer);
+    try { localStorage.removeItem('docket'); } catch (e) {}
+    frame.src = 'about:blank';
+    viewer.hidden = true;
+    change.hidden = true;
+    grid.hidden = false;
+    msg.textContent = '';
   });
 
   // Returning user: open their page after 2 seconds unless they cancel
@@ -76,20 +111,10 @@
   try { saved = localStorage.getItem('docket'); } catch (e) {}
   const me = people.find(function (p) { return p.name === saved && p.url; });
   if (me) {
-    const grid = document.getElementById('people');
-    const msg = document.getElementById('msg');
-    const change = document.getElementById('change');
     grid.hidden = true;
     change.hidden = false;
     msg.textContent = 'Opening ' + me.name + '…';
-    const timer = setTimeout(function () { location.assign(me.url); }, 2000);
-    change.addEventListener('click', function () {
-      clearTimeout(timer);
-      try { localStorage.removeItem('docket'); } catch (e) {}
-      grid.hidden = false;
-      change.hidden = true;
-      msg.textContent = '';
-    });
+    timer = setTimeout(function () { openDocket(me); }, 2000);
   }
 
   // Keep the screen awake while this page is visible
