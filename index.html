@@ -78,7 +78,8 @@
         #msg { min-height: 1.5em; font-weight: 600; text-align: center; }
         #open, #change { font: inherit; font-weight: 700; padding: 14px 24px; border: 3px solid #000; border-radius: 12px; background: #fff; color: #000; cursor: pointer; }
         #change { position: fixed; right: 12px; bottom: 12px; z-index: 30; padding: 8px 14px; font-size: .85rem; opacity: .85; }
-        #selector[hidden], #people[hidden], #open[hidden], #change[hidden] { display: none; }
+        #selector[hidden], #people[hidden], #open[hidden] { display: none; }
+        #change { display: none !important; }
     </style>
 </head>
 <body>
@@ -98,7 +99,7 @@
         <div class="inner">
             <div class="brand">Shwari Movers &amp; Cleaners</div>
             <h1>Select your docket</h1>
-            <p class="info">Welcome to the Shwari Movers &amp; Cleaners team portal. Tap your name to open your page. This device will remember you for next time. On a shared phone, tap “Not me, change docket”.</p>
+            <p class="info">Welcome to the Shwari Movers &amp; Cleaners team portal. Tap your name to open your page. This device will remember you for next time.</p>
             <div id="people"></div>
             <p id="msg" role="status"></p>
             <button id="open" type="button" hidden></button>
@@ -126,6 +127,8 @@
             if (root.requestFullscreen) { root.requestFullscreen().catch(function () {}); }
             try { localStorage.setItem('docket', person.name); } catch (e) {}
             frame.src = person.url;
+            openedOffline = !navigator.onLine;
+            keepAwake();
             selector.hidden = true;
             change.hidden = false;
         }
@@ -152,6 +155,38 @@
             msg.textContent = '';
         });
 
+        // Keep the screen awake while the portal is on screen
+        let wakeLock = null;
+        let asking = false;
+        function keepAwake() {
+            if (!('wakeLock' in navigator) || asking || document.visibilityState !== 'visible') return;
+            if (wakeLock && !wakeLock.released) return;
+            asking = true;
+            navigator.wakeLock.request('screen')
+                .then(function (lock) { wakeLock = lock; })
+                .catch(function () {})
+                .finally(function () { asking = false; });
+        }
+        document.addEventListener('visibilitychange', keepAwake);
+        document.addEventListener('click', keepAwake);
+        setInterval(keepAwake, 30000);
+        keepAwake();
+
+        // If a page was opened without internet, load it once the connection returns
+        let openedOffline = false;
+        window.addEventListener('online', function () {
+            if (openedOffline) { openedOffline = false; frame.src = frame.src; }
+        });
+
+        // Change docket: add #change to the end of the portal link
+        function checkChange() {
+            if (location.hash === '#change') {
+                change.click();
+                history.replaceState(null, '', location.pathname + location.search);
+            }
+        }
+        window.addEventListener('hashchange', checkChange);
+
         // Returning user: one tap opens their page
         let saved = null;
         try { saved = localStorage.getItem('docket'); } catch (e) {}
@@ -163,8 +198,12 @@
             openBtn.hidden = false;
             openBtn.onclick = function () { openDocket(me); };
         }
-    </script>
+        checkChange();
 
-    <!-- Service Worker removed for simplicity (optional) -->
+        // Cache the portal so it opens fast
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+        }
+    </script>
 </body>
 </html>
