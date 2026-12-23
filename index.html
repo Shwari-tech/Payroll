@@ -1,130 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Select your docket | Shwari Movers & Cleaners</title>
-<style>
-  /* Height of the Google ribbon to push off screen. Adjust if needed. */
-  :root { --ribbon: 44px; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: #fff; color: #000;
-         font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-         display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
-  h1 { font-size: 2rem; margin: 0 0 48px; text-align: center; }
-  main { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; width: 100%; max-width: 720px; }
-  a { display: flex; flex-direction: column; align-items: center; gap: 16px; color: #000; text-decoration: none;
-      text-align: center; font-weight: 800; font-size: 1.05rem; -webkit-tap-highlight-color: transparent; }
-  svg { width: 100%; max-width: 200px; height: auto; fill: currentColor; }
-  a:hover, a:focus-visible, a:active { opacity: .6; }
-  a:focus-visible span { text-decoration: underline 4px; }
-  button { font: inherit; font-weight: 700; padding: 14px 24px; border: 3px solid #000; border-radius: 12px; background: #fff; color: #000; cursor: pointer; }
-  [hidden] { display: none !important; }
-  p { min-height: 1.5em; font-weight: 600; text-align: center; }
-  a { animation: rise .6s ease-out backwards; }
-  a:nth-child(2) { animation-delay: .12s; }
-  a:nth-child(3) { animation-delay: .24s; }
-  a:nth-child(4) { animation-delay: .36s; }
-  svg { animation: breathe 3.5s ease-in-out 1s infinite; transition: translate .25s, scale .25s; }
-  a:hover svg, a:focus-visible svg { translate: 0 -10px; scale: 1.06; }
-  a:active svg { scale: .92; }
-  @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
-  @keyframes breathe { 50% { transform: scale(1.04); } }
-  @media (prefers-reduced-motion: reduce) { a, svg { animation: none; transition: none; } }
-  .brand { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 32px; font-weight: 800; font-size: 1.1rem; text-align: center; }
-  h1 + .info { max-width: 520px; margin: -32px 0 40px; line-height: 1.6; text-align: center; font-weight: 500; }
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://script.google.com" crossorigin>
+    <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+    <link rel="dns-prefetch" href="https://script.google.com">
+    <link rel="dns-prefetch" href="https://script.googleusercontent.com">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8, maximum-scale=2.0, user-scalable=yes, viewport-fit=cover">
+    
+    <title>Secure Access | Employee HRM</title>
+    <meta name="description" content="Shwari Movers and Cleaners Team Co-ordination Portal. Supervisor and HR access only." />
 
-  /* Full screen viewer */
-  #viewer { position: fixed; inset: 0; overflow: hidden; background: #fff; z-index: 10; }
-  #frame { position: absolute; left: 0; top: calc(-1 * var(--ribbon)); width: 100%;
-           height: calc(100% + var(--ribbon)); border: 0; }
-  #change { position: fixed; right: 12px; bottom: 12px; z-index: 11; padding: 8px 14px; font-size: .85rem; opacity: .85; }
-</style>
+    <meta property="og:site_name" content="Shwari Movers & Cleaners">
+    <meta property="og:title" content="Team Co-ordination | HRM Secure Access">
+    <meta property="og:description" content="Authorized Personnel Only. Login to access team schedules and HR records.">
+    
+    <meta property="og:image" content="https://www.shutterstock.com/image-photo/portrait-black-smart-african-women-600nw-2044056773.jpg">
+    
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="400">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#1a002b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+    
+    <style>
+        :root {
+            /* --- PURPLE THEME VARIABLES --- */
+            --saf-green: #9D00FF;  /* Electric Purple */
+            --saf-dark: #1a002b;   /* Deep Dark Purple Background */
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        body, html { 
+            margin: 0; padding: 0; 
+            height: 100dvh; width: 100%; 
+            overflow: hidden; 
+            background: radial-gradient(circle at 50% 30%, #2a0045 0%, var(--saf-dark) 70%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .app-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100dvh;
+            z-index: 10; opacity: 1; transform: scale(1);
+            transition: none;
+            -webkit-overflow-scrolling: touch; 
+        }
+
+        iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            background: #fff; 
+        }
+    </style>
+    <!-- Docket selector -->
+    <style>
+        #selector { position: fixed; inset: 0; z-index: 20; overflow-y: auto; background: #fff; color: #000; }
+        #selector .inner { box-sizing: border-box; min-height: 100%; padding: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        #selector .brand { font-weight: 800; font-size: 1.1rem; margin-bottom: 24px; text-align: center; }
+        #selector h1 { font-size: 2rem; margin: 0 0 12px; text-align: center; }
+        #selector .info { max-width: 520px; margin: 0 0 32px; line-height: 1.6; text-align: center; font-weight: 500; }
+        #people { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; width: 100%; max-width: 720px; }
+        #people a { display: flex; flex-direction: column; align-items: center; gap: 16px; color: #000; text-decoration: none; text-align: center; font-weight: 800; font-size: 1.05rem; }
+        #people svg { width: 100%; max-width: 200px; height: auto; fill: currentColor; }
+        #people a:hover, #people a:focus-visible, #people a:active { opacity: .6; }
+        #msg { min-height: 1.5em; font-weight: 600; text-align: center; }
+        #open, #change { font: inherit; font-weight: 700; padding: 14px 24px; border: 3px solid #000; border-radius: 12px; background: #fff; color: #000; cursor: pointer; }
+        #change { position: fixed; right: 12px; bottom: 12px; z-index: 30; padding: 8px 14px; font-size: .85rem; opacity: .85; }
+        #selector[hidden], #people[hidden], #open[hidden], #change[hidden] { display: none; }
+    </style>
 </head>
 <body>
-  <header class="brand">
-    <span>Shwari Movers &amp; Cleaners</span>
-  </header>
-  <h1>Select your docket</h1>
-  <p class="info">Welcome to the Shwari Movers &amp; Cleaners team portal. Tap your name to open your page. This device will remember you and open it next time. On a shared phone, tap “Not me, change docket”.</p>
-  <main id="people"></main>
-  <p id="msg" role="status"></p>
 
-  <div id="viewer" hidden>
-    <iframe id="frame" title="Your docket" allow="camera; microphone; geolocation; clipboard-write; fullscreen"></iframe>
-  </div>
-  <button id="change" type="button" hidden>Not me, change docket</button>
+    <div class="app-container" id="app-wrapper">
+        <iframe 
+            id="hrm-frame"
+            src="about:blank"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            fetchpriority="high"
+            loading="eager">
+        </iframe>
+    </div>
 
-<script>
-  // Paste each person's link between the quotes
-  const people = [
-    { name: 'EMILIO THUKU',     url: 'https://script.google.com/macros/s/AKfycbw1Vix0XhB-IVFnR3eqbOg51nwxbIk9mg__NoqjCiMH-YVeDTn5dIXjneJ3ElwmP3M0/exec' },
-    { name: 'HARON KARIUKI',    url: 'https://script.google.com/macros/s/AKfycbz_TNtsIEWr-mSyEz1pMtWuKZsLKmLY9fHNi7gYP1pKwKUViw7fJ2GqNPQR2NMzrhPZPA/exec' },
-    { name: 'PRUDENCE WANJIRU', url: 'https://script.google.com/macros/s/AKfycbydNqovEmu6h2KrLYCoa0unOeqetSFOCLsyZNqhlyM2aj2ooM-BjjK8BhJkM0ADxJeN/exec' },
-    { name: 'SHWARI FINANCE',   url: 'https://script.google.com/macros/s/AKfycbyGxvKl5FHQ9hF1VlT-bWjWarsgO7SwGC2okby_UxwAn6xnc0kYm9H9DpQh0dzwjoZhEA/exec' }
-  ];
-  const icon = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="28" r="22"/><path d="M8 96c0-25 18-40 42-40s42 15 42 40z"/></svg>';
+    <div id="selector">
+        <div class="inner">
+            <div class="brand">Shwari Movers &amp; Cleaners</div>
+            <h1>Select your docket</h1>
+            <p class="info">Welcome to the Shwari Movers &amp; Cleaners team portal. Tap your name to open your page. This device will remember you for next time. On a shared phone, tap “Not me, change docket”.</p>
+            <div id="people"></div>
+            <p id="msg" role="status"></p>
+            <button id="open" type="button" hidden></button>
+        </div>
+    </div>
+    <button id="change" type="button" hidden>Not me, change docket</button>
 
-  const grid = document.getElementById('people');
-  const msg = document.getElementById('msg');
-  const change = document.getElementById('change');
-  const viewer = document.getElementById('viewer');
-  const frame = document.getElementById('frame');
-  let timer = null;
+    <script>
+        const people = [
+            { name: 'EMILIO THUKU',     url: 'https://script.google.com/macros/s/AKfycbw1Vix0XhB-IVFnR3eqbOg51nwxbIk9mg__NoqjCiMH-YVeDTn5dIXjneJ3ElwmP3M0/exec' },
+            { name: 'HARON KARIUKI',    url: 'https://script.google.com/macros/s/AKfycbz_TNtsIEWr-mSyEz1pMtWuKZsLKmLY9fHNi7gYP1pKwKUViw7fJ2GqNPQR2NMzrhPZPA/exec' },
+            { name: 'PRUDENCE WANJIRU', url: 'https://script.google.com/macros/s/AKfycbydNqovEmu6h2KrLYCoa0unOeqetSFOCLsyZNqhlyM2aj2ooM-BjjK8BhJkM0ADxJeN/exec' },
+            { name: 'SHWARI FINANCE',   url: 'https://script.google.com/macros/s/AKfycbyGxvKl5FHQ9hF1VlT-bWjWarsgO7SwGC2okby_UxwAn6xnc0kYm9H9DpQh0dzwjoZhEA/exec' }
+        ];
+        const icon = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="28" r="22"/><path d="M8 96c0-25 18-40 42-40s42 15 42 40z"/></svg>';
+        const selector = document.getElementById('selector');
+        const grid = document.getElementById('people');
+        const msg = document.getElementById('msg');
+        const openBtn = document.getElementById('open');
+        const change = document.getElementById('change');
+        const frame = document.getElementById('hrm-frame');
 
-  function openDocket(person) {
-    clearTimeout(timer);
-    try { localStorage.setItem('docket', person.name); } catch (e) {}
-    frame.src = person.url;
-    viewer.hidden = false;
-    change.hidden = false;
-    msg.textContent = '';
-  }
+        function openDocket(person) {
+            const root = document.documentElement;
+            if (root.requestFullscreen) { root.requestFullscreen().catch(function () {}); }
+            try { localStorage.setItem('docket', person.name); } catch (e) {}
+            frame.src = person.url;
+            selector.hidden = true;
+            change.hidden = false;
+        }
 
-  people.forEach(function (person) {
-    const link = document.createElement('a');
-    link.href = person.url || '#';
-    link.innerHTML = icon + '<span>' + person.name + '</span>';
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (person.url) {
-        openDocket(person);
-      } else {
-        msg.textContent = 'No link added yet for ' + person.name + '.';
-      }
-    });
-    grid.appendChild(link);
-  });
+        people.forEach(function (person) {
+            const link = document.createElement('a');
+            link.href = person.url;
+            link.innerHTML = icon + '<span>' + person.name + '</span>';
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openDocket(person);
+            });
+            grid.appendChild(link);
+        });
 
-  change.addEventListener('click', function () {
-    clearTimeout(timer);
-    try { localStorage.removeItem('docket'); } catch (e) {}
-    frame.src = 'about:blank';
-    viewer.hidden = true;
-    change.hidden = true;
-    grid.hidden = false;
-    msg.textContent = '';
-  });
+        change.addEventListener('click', function () {
+            if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); }
+            try { localStorage.removeItem('docket'); } catch (e) {}
+            frame.src = 'about:blank';
+            selector.hidden = false;
+            grid.hidden = false;
+            openBtn.hidden = true;
+            change.hidden = true;
+            msg.textContent = '';
+        });
 
-  // Returning user: open their page after 2 seconds unless they cancel
-  let saved = null;
-  try { saved = localStorage.getItem('docket'); } catch (e) {}
-  const me = people.find(function (p) { return p.name === saved && p.url; });
-  if (me) {
-    grid.hidden = true;
-    change.hidden = false;
-    msg.textContent = 'Opening ' + me.name + '…';
-    timer = setTimeout(function () { openDocket(me); }, 2000);
-  }
+        // Returning user: one tap opens their page
+        let saved = null;
+        try { saved = localStorage.getItem('docket'); } catch (e) {}
+        const me = people.find(function (p) { return p.name === saved; });
+        if (me) {
+            grid.hidden = true;
+            change.hidden = false;
+            openBtn.textContent = 'Open ' + me.name;
+            openBtn.hidden = false;
+            openBtn.onclick = function () { openDocket(me); };
+        }
+    </script>
 
-  // Keep the screen awake while this page is visible
-  function keepAwake() {
-    if ('wakeLock' in navigator && document.visibilityState === 'visible') {
-      navigator.wakeLock.request('screen').catch(function () {});
-    }
-  }
-  document.addEventListener('visibilitychange', keepAwake);
-  keepAwake();
-</script>
+    <!-- Service Worker removed for simplicity (optional) -->
 </body>
 </html>
